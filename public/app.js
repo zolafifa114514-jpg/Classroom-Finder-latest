@@ -7,6 +7,7 @@ const status = document.querySelector('#status');
 const result = document.querySelector('#result');
 const map = document.querySelector('#map');
 const mapLocation = document.querySelector('#map-location');
+const landmarkChoices = document.querySelectorAll('[data-landmark]');
 
 function showMap(room) {
   document.querySelectorAll('[data-building]').forEach((node) => node.classList.toggle('selected-building', node.dataset.building === room.building));
@@ -48,3 +49,14 @@ form.addEventListener('submit', async (event) => {
 });
 
 map.querySelectorAll('[data-room]').forEach((node) => node.addEventListener('click', () => { roomInput.value = node.dataset.room; roomInput.focus(); }));
+
+landmarkChoices.forEach((node) => node.addEventListener('click', () => {
+  startInput.value = node.dataset.landmark;
+  landmarkChoices.forEach((choice) => {
+    const selected = choice === node;
+    choice.classList.toggle('selected', selected);
+    choice.setAttribute('aria-pressed', String(selected));
+    choice.style.background = selected ? 'var(--mint)' : '#fbfcf7';
+  });
+  status.textContent = `Starting point set to ${node.dataset.landmark}. Choose a room to get directions.`;
+}));
