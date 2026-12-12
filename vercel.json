@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/directions.js": {
-      "includeFiles": ["BRIEF.md", "NOTES.md"]
+      "includeFiles": "{BRIEF.md,NOTES.md}"
     }
   }
 }
